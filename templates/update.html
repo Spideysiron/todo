@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block body %}
+
+        
+    
+    <nav class="navbar navbar-expand-lg bg-light">
+      <div class="container-fluid">
+        <!-- Brand -->
+        <a class="navbar-brand" href="/">Navbar</a>
+
+        <!-- Toggler for mobile -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+                data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" 
+                aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navbar links -->
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <!-- Home -->
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+            </li>
+            <!-- Link -->
+            <li class="nav-item">
+              <a class="nav-link" href="/about">About</a>
+            </li>
+            <!-- Dropdown -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" 
+                 data-bs-toggle="dropdown" aria-expanded="false">
+                Your Account
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Log out </a></li>
+                <li><a class="dropdown-item" href="#">Sign in to another Account</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="#">Create new Account</a></li>
+              </ul>
+            </li>
+            <!-- Disabled -->
+            <!-- <li class="nav-item">
+              <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+            </li> -->
+          </ul>
+
+          <!-- Search form -->
+          <form class="d-flex" role="search">
+            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+            <button class="btn btn-outline-success" type="submit">Search</button>
+          </form>
+        </div>
+      </div>
+    </nav>
+      
+    <div class="container my-3">
+        <h1>Update your ToDo</h1>
+        <form action="/update/{{todo.Sno}}" method="post">
+         <div class="mb-3">
+          <label for="title" class="form-label">ToDo Title </label>
+          <input type="text" class="form-control" name="title" id="title" value="{{todo.title}}" aria-describedby="emailHelp">
+  </div>
+  <div class="mb-3">
+    <label for="desc" class="form-label">ToDo Description</label>
+    <input type="text" class="form-control" name="desc" value="{{todo.desc}}" id="desc">
+  </div>
+  
+  <button type="submit" class="btn btn-dark">Update</button>
+</form>
+    </div>
+
+    <!-- <div class="container my-4">
+       
+        <h2>Update your ToDo</h2>
+        <table class="table">
+  
+  <tbody>
+    {% if allTodo|length==0 %}
+      <div class="alert alert-danger" role="alert">
+  No Todo Found. Add your first Todo now.
+</div> -->
+    {% else %}
+      <thead>
+    <tr>
+      <th scope="col">Sno</th>
+      <th scope="col">Title</th>
+      <th scope="col">Description</th>
+      <th scope="col">Time</th>
+      <th scope="col">Actions</th>
+    </tr>
+  </thead>
+    {% endif %}
+    {% for todo in allTodo %}
+      <tr>
+      <th scope="row">{{loop.index}}</th>
+      <td>{{todo.title}}</td>
+      <td>{{todo.desc}}</td>
+      <td>{{todo.date_created}}</td>
+      <td><a href="/update/{{todo.Sno}}" type="button" class="btn btn-outline-dark btn-sm mx-1">Update</button></td>
+      <td><a href="/delete/{{todo.Sno}}" type="button" class="btn btn-outline-dark btn-sm mx-1">Delete</button></td> 
+    </tr>
+    {% endfor %}
+    
+    
+  </tbody>
+</table>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    {% endblock body %}
